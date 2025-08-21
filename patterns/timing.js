@@ -20,6 +20,21 @@ export function isSongInPlaylist(playlist, song) {
  */
 export function isAllEven(numbers) {
   // TODO
+    if (!Array.isArray(numbers) || numbers.length === 0) return undefined;
+
+  for (let i = 0; i < numbers.length; i++) {
+    if (typeof numbers[i] !== "number" || numbers[i] % 2 !== 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function weHaveEnoughFood(backpack, people) {
+  if (!Array.isArray(backpack) || typeof people !== "number" || people < 0) {
+    return false;
+  }
+
 }
 
 /**
@@ -32,5 +47,17 @@ export function isAllEven(numbers) {
  * @returns {boolean} whether there is enough food in the backpack to feed everyone
  */
 export function haveEnoughFood(backpack, people) {
-  // TODO
+  if (!Array.isArray(backpack) || typeof people !== "number" || people < 0) {
+    return false;
+  }
+
+  let foodCount = 0;
+  for (let i = 0; i < backpack.length; i++) {
+    const item = backpack[i];
+    if (item && item.category === "food") {
+      foodCount++;
+    }
+  }
+  return foodCount >= people;
 }
+
